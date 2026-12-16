@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>
+      Labirin GoWill 3 - Maze Quiz Be Going To, Will, Was &amp; Were
+    </title>
+    <meta
+      name="description"
+      id="meta-desc"
+      content="Game labirin kuis interaktif untuk belajar Be Going To, Will, serta Was dan Were, lengkap dengan 20 level, karakter, poin, dan toko."
+    />
+    <meta name="theme-color" content="#6a5cf0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="desain.css" />
+  </head>
+  <body data-page="home">
+    <a class="skip-link" href="#main" data-i18n="skip"
+      >Lewati ke konten utama</a
+    >
+
+    <!-- ============ NAVBAR ============ -->
+    <header class="topbar">
+      <div class="topbar__inner container">
+        <button
+          class="brand"
+          data-view="home"
+          data-i18n-aria="brand.aria"
+          aria-label="Ke beranda"
+        >
+          <span class="brand__mark" aria-hidden="true">&#9638;</span>
+          <span class="brand__name">Labirin <b>GoWill</b></span>
+        </button>
+
+        <nav class="nav" data-i18n-aria="nav.aria" aria-label="Navigasi utama">
+          <button class="nav__link is-active" data-view="home">
+            <span class="nav__icon" aria-hidden="true">&#8962;</span
+            ><span data-i18n="nav.home">Beranda</span>
+          </button>
+          <button class="nav__link" data-view="levels">
+            <span class="nav__icon" aria-hidden="true">&#9873;</span
+            ><span data-i18n="nav.levels">Level</span>
+          </button>
+          <button class="nav__link" data-view="shop">
+            <span class="nav__icon" aria-hidden="true">&#9830;</span
+            ><span data-i18n="nav.shop">Toko</span>
+          </button>
+          <button class="nav__link" data-view="learn">
+            <span class="nav__icon" aria-hidden="true">&#9998;</span
+            ><span data-i18n="nav.learn">Materi</span>
+          </button>
+          <button class="nav__link" data-view="history">
+            <span class="nav__icon" aria-hidden="true">&#8634;</span
+            ><span data-i18n="nav.history">Riwayat</span>
+          </button>
+        </nav>
+
+        <div class="topbar__tools">
+          <div
+            class="points-chip"
+            data-i18n-title="points.title"
+            title="Poin kamu"
+            aria-live="polite"
+          >
+            <span aria-hidden="true">&#9830;</span>
+            <strong id="points-count">0</strong>
+            <span class="sr-only" data-i18n="points.sr">poin</span>
+          </div>
+          <div
+            class="lang"
+            role="group"
+            data-i18n-aria="lang.aria"
+            aria-label="Pilih bahasa menu"
+          >
+            <button
+              class="lang__btn is-active"
+              type="button"
+              data-lang="id"
+              lang="id"
+              title="Bahasa Indonesia"
+              aria-pressed="true"
+            >
+              ID
+            </button>
+            <button
+              class="lang__btn"
+              type="button"
+              data-lang="en"
+              lang="en"
+              title="English"
+              aria-pressed="false"
+            >
+              EN
+            </button>
+          </div>
+          <button
+            id="sound-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Matikan suara"
+          >
+            <span id="sound-icon" aria-hidden="true">&#9835;</span>
+          </button>
+          <button
+            id="theme-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="Ganti ke mode gelap"
+          >
+            <span id="theme-icon" aria-hidden="true">&#9790;</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <!-- ============ BERANDA ============ -->
+      <section id="view-home" class="view">
+        <div class="hero">
+          <div class="hero__text">
+            <span class="pill" data-i18n="home.pill"
+              >Maze Quiz · Be Going To, Will, Was &amp; Were</span
+            >
+            <h1 data-i18n="home.h1">
+              Jelajahi labirin, buka gerbang kuis, kumpulkan poin!
+            </h1>
+            <p class="lead" data-i18n="home.lead">
+              Setiap gerbang di labirin berisi pertanyaan, dari pilihan ganda
+              sampai menyusun kalimat. Jawab dengan benar untuk lewat, kumpulkan
+              koin, lalu tukar poin dengan karakter baru di toko.
+            </p>
+            <div class="hero__actions">
+              <button
+                id="btn-continue"
+                class="btn btn--gold btn--lg"
+                type="button"
+                hidden
+              ></button>
+              <button
+                class="btn btn--primary btn--lg"
+                data-view="levels"
+                data-i18n="home.start"
+              >
+                Mulai Petualangan
+              </button>
+              <button
+                id="btn-open-guide"
+                class="btn btn--ghost btn--lg"
+                type="button"
+                data-i18n="guide.btn"
+              >
+                Panduan Bermain
+              </button>
+              <button
+                class="btn btn--ghost btn--lg"
+                data-view="learn"
+                data-i18n="home.learn"
+              >
+                Pelajari Materi
+              </button>
+            </div>
+
+            <div class="quick-stats">
+              <div class="stat">
+                <span data-i18n="stat.points">Poin</span
+                ><strong id="home-points">0</strong>
+              </div>
+              <div class="stat">
+                <span data-i18n="stat.cleared">Level selesai</span
+                ><strong id="home-cleared">0/20</strong>
+              </div>
+              <div class="stat">
+                <span data-i18n="stat.stars">Bintang</span
+                ><strong id="home-stars">0/60</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__stage">
+            <div class="stage__grid" aria-hidden="true"></div>
+            <div
+              id="home-avatar"
+              class="stage__avatar"
+              aria-hidden="true"
+            ></div>
+            <p class="stage__name">
+              <span class="muted" data-i18n="stage.active">Karakter aktif</span
+              ><strong id="home-char-name">Bolt</strong>
+            </p>
+            <button
+              class="btn btn--ghost btn--sm"
+              data-view="shop"
+              data-i18n="stage.change"
+            >
+              Ganti karakter
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid--4">
+          <article class="card tier-info tier-info--low">
+            <span class="badge badge--low" data-i18n="tier.low.label"
+              >Rendah</span
+            >
+            <h3>Level 1 - 5</h3>
+            <p data-i18n-html="tier.low.card">
+              Kenali dasar <b>was/were</b> dan kapan memakai
+              <b>be going to</b> atau <b>will</b>. Labirin kecil, nyawa banyak.
+            </p>
+          </article>
+          <article class="card tier-info tier-info--mid">
+            <span class="badge badge--mid" data-i18n="tier.mid.label"
+              >Menengah</span
+            >
+            <h3>Level 6 - 10</h3>
+            <p data-i18n-html="tier.mid.card">
+              Negatif, kalimat tanya, <b>there was/were</b>, dan percakapan.
+              Labirin lebih luas dan mulai berkabut.
+            </p>
+          </article>
+          <article class="card tier-info tier-info--high">
+            <span class="badge badge--high" data-i18n="tier.high.label"
+              >Tinggi</span
+            >
+            <h3>Level 11 - 15</h3>
+            <p data-i18n="tier.high.card">
+              Soal jebakan, cari kata salah, dan mengetik jawaban. Labirin besar
+              dengan kabut tebal.
+            </p>
+          </article>
+          <article class="card tier-info tier-info--expert">
+            <span class="badge badge--expert" data-i18n="tier.expert.label"
+              >Ahli</span
+            >
+            <h3>Level 16 - 20</h3>
+            <p data-i18n="tier.expert.card">
+              Campuran masa lampau dan masa depan, dengan semua jenis soal.
+              Labirin raksasa, kabut pekat.
+            </p>
+          </article>
+        </div>
+
+        <div class="card steps">
+          <h2 data-i18n="steps.title">Cara bermain</h2>
+          <ol class="steps__list">
+            <li>
+              <strong data-i18n="steps.1.t">Gerakkan karakter</strong
+              ><span data-i18n="steps.1.d"
+                >Tombol panah, WASD, tombol layar, atau geser jari.</span
+              >
+            </li>
+            <li>
+              <strong data-i18n="steps.2.t">Buka gerbang ?</strong
+              ><span data-i18n="steps.2.d"
+                >Jawab soal: pilihan, benar/salah, isian, cari kata salah, atau
+                susun kata.</span
+              >
+            </li>
+            <li>
+              <strong data-i18n="steps.3.t">Ambil koin</strong
+              ><span data-i18n="steps.3.d"
+                >Jelajahi jalan buntu untuk bonus poin.</span
+              >
+            </li>
+            <li>
+              <strong data-i18n="steps.4.t">Capai bendera</strong
+              ><span data-i18n="steps.4.d"
+                >Selesaikan labirin dan kumpulkan bintang.</span
+              >
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============ PETA LEVEL ============ -->
+      <section id="view-levels" class="view" hidden>
+        <header class="view__head">
+          <h1 data-i18n="levels.title">Pilih level</h1>
+          <p class="lead" data-i18n="levels.lead">
+            Selesaikan level untuk membuka level berikutnya. Setiap level punya
+            topik: Was / Were, Going to / Will, atau Campuran.
+          </p>
+        </header>
+        <button
+          id="btn-open-guide-2"
+          class="btn btn--ghost btn--sm"
+          type="button"
+          data-i18n="guide.btn"
+        >
+          Panduan Bermain
+        </button>
+        <div id="level-map"></div>
+        <div class="danger-zone">
+          <button
+            id="btn-reset-data"
+            class="btn btn--danger btn--sm"
+            type="button"
+            data-i18n="levels.reset"
+          >
+            Hapus semua data game
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ TOKO ============ -->
+      <section id="view-shop" class="view" hidden>
+        <header class="view__head shop__head">
+          <div>
+            <h1 data-i18n="shop.title">Toko</h1>
+            <p class="lead" data-i18n="shop.lead">
+              Tukar poin dengan karakter baru dan power-up.
+            </p>
+          </div>
+          <div class="wallet">
+            <span class="muted" data-i18n="shop.wallet">Poinmu</span
+            ><strong
+              ><span aria-hidden="true">&#9830;</span>
+              <span id="shop-points">0</span></strong
+            >
+          </div>
+        </header>
+
+        <h2 class="section-title" data-i18n="shop.chars">Karakter</h2>
+        <div id="shop-chars" class="char-grid"></div>
+
+        <h2 class="section-title" data-i18n="shop.items">Power-up</h2>
+        <div id="shop-items" class="item-grid"></div>
+      </section>
+
+      <!-- ============ MATERI ============ -->
+      <!-- ============ RIWAYAT ============ -->
+      <section id="view-history" class="view" hidden>
+        <header class="view__head">
+          <h1 data-i18n="hist.title">Riwayat Permainan</h1>
+          <p class="lead" data-i18n="hist.lead">
+            Catatan 60 permainan terakhirmu: hasil, bintang, kesalahan, dan
+            waktu.
+          </p>
+        </header>
+        <div id="hist-stats" class="hist__stats"></div>
+        <div class="hist__bar">
+          <div id="hist-filter" class="hist__filter" role="group"></div>
+          <button
+            id="btn-hist-clear"
+            class="btn btn--ghost btn--sm"
+            type="button"
+            data-i18n="hist.clear"
+          >
+            Hapus riwayat
+          </button>
+        </div>
+        <div id="hist-list" class="hist__list"></div>
+        <div id="hist-empty" class="hist__empty" hidden>
+          <div class="hist__empty-art" aria-hidden="true">&#8634;</div>
+          <p id="hist-empty-text"></p>
+          <button
+            id="btn-hist-go"
+            class="btn btn--primary"
+            type="button"
+            data-i18n="hist.go"
+          >
+            Mulai Main
+          </button>
+        </div>
+      </section>
+
+      <section id="view-learn" class="view" hidden>
+        <header class="view__head">
+          <h1 data-i18n="learn.title">Materi singkat</h1>
+          <p class="lead" data-i18n-html="learn.lead">
+            Baca ini sebelum masuk labirin. Ada tiga pokok bahasan: masa lampau
+            dengan <b>was/were</b>, serta masa depan dengan
+            <b>be going to</b> dan <b>will</b>.
+          </p>
+        </header>
+
+        <h2 class="section-title" data-i18n="learn.h.past">
+          1. Masa lampau: Was &amp; Were
+        </h2>
+        <div class="grid grid--2 grid--flush">
+          <article class="card topic topic--past">
+            <span class="badge badge--past">Was / Were</span>
+            <h2 data-i18n="past.h2">To be di masa lampau</h2>
+            <div class="formula">
+              <div>
+                <span class="formula__label">(+)</span
+                ><code>S + was / were + complement</code>
+              </div>
+              <div>
+                <span class="formula__label">(&minus;)</span
+                ><code
+                  >S + was not (wasn't) / were not (weren't) + complement</code
+                >
+              </div>
+              <div>
+                <span class="formula__label">(?)</span
+                ><code>Was / Were + S + complement ?</code>
+              </div>
+            </div>
+            <ul class="examples">
+              <li>
+                <em>I was at home yesterday.</em
+                ><span data-i18n="past.ex1">Kemarin aku di rumah.</span>
+              </li>
+              <li>
+                <em>They weren't ready for the test.</em
+                ><span data-i18n="past.ex2"
+                  >Mereka belum siap untuk ujian.</span
+                >
+              </li>
+              <li>
+                <em>Were you at the party last night?</em
+                ><span data-i18n="past.ex3"
+                  >Pertanyaan. Jawaban singkat: Yes, I was. / No, I
+                  wasn't.</span
+                >
+              </li>
+            </ul>
+          </article>
+
+          <article class="card topic topic--past">
+            <span class="badge badge--past" data-i18n="past2.badge"
+              >Pilih Was atau Were</span
+            >
+            <h2 data-i18n="past2.h2">Subjek menentukan pilihan</h2>
+            <div class="table-wrap">
+              <table class="table--small">
+                <thead>
+                  <tr>
+                    <th data-i18n="past2.subject">Subjek</th>
+                    <th class="th--past" data-i18n="past2.form">Bentuk</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" data-i18n="past2.r1">
+                      I, he, she, it, kata benda tunggal
+                    </th>
+                    <td><b>was</b></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="past2.r2">
+                      you, we, they, kata benda jamak
+                    </th>
+                    <td><b>were</b></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="past2.r3">
+                      There + benda tunggal
+                    </th>
+                    <td><b>There was</b> a cat.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="past2.r4">
+                      There + benda jamak
+                    </th>
+                    <td><b>There were</b> two cats.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note" data-i18n-html="past2.n1">
+              Penanda waktu lampau:
+              <em
+                >yesterday, last week, two days ago, in 2010, when I was a
+                child</em
+              >.
+            </p>
+            <p class="note" data-i18n-html="past2.n2">
+              Waspada: <em>news</em> dan <em>money</em> = tunggal (was).
+              <em>Glasses, jeans, shoes</em> = jamak (were).
+            </p>
+          </article>
+        </div>
+
+        <h2 class="section-title" data-i18n="learn.h.future">
+          2. Masa depan: Be Going To &amp; Will
+        </h2>
+        <div class="grid grid--2 grid--flush">
+          <article class="card topic topic--going">
+            <span class="badge badge--going">Be Going To</span>
+            <h2 data-i18n="going.h2">Rencana &amp; prediksi dengan bukti</h2>
+            <div class="formula">
+              <div>
+                <span class="formula__label">(+)</span
+                ><code>S + am/is/are + going to + V1</code>
+              </div>
+              <div>
+                <span class="formula__label">(&minus;)</span
+                ><code>S + am/is/are + not + going to + V1</code>
+              </div>
+              <div>
+                <span class="formula__label">(?)</span
+                ><code>Am/Is/Are + S + going to + V1 ?</code>
+              </div>
+            </div>
+            <ul class="examples">
+              <li>
+                <em>I am going to learn Japanese next year.</em
+                ><span data-i18n="going.ex1"
+                  >Rencana yang sudah diputuskan.</span
+                >
+              </li>
+              <li>
+                <em>Look at those clouds! It is going to rain.</em
+                ><span data-i18n="going.ex2"
+                  >Prediksi dengan bukti yang terlihat.</span
+                >
+              </li>
+            </ul>
+          </article>
+
+          <article class="card topic topic--will">
+            <span class="badge badge--will">Will</span>
+            <h2 data-i18n="will.h2">Spontan, janji, tawaran &amp; opini</h2>
+            <div class="formula">
+              <div>
+                <span class="formula__label">(+)</span
+                ><code>S + will + V1</code>
+              </div>
+              <div>
+                <span class="formula__label">(&minus;)</span
+                ><code>S + will not (won't) + V1</code>
+              </div>
+              <div>
+                <span class="formula__label">(?)</span
+                ><code>Will + S + V1 ?</code>
+              </div>
+            </div>
+            <ul class="examples">
+              <li>
+                <em>The phone is ringing. I'll answer it.</em
+                ><span data-i18n="will.ex1">Keputusan spontan.</span>
+              </li>
+              <li>
+                <em>I promise I will call you.</em
+                ><span data-i18n="will.ex2">Janji.</span>
+              </li>
+              <li>
+                <em>I think she will love it.</em
+                ><span data-i18n="will.ex3">Prediksi berdasarkan opini.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="card compare">
+          <h2 data-i18n="cmp.h2">Perbandingan cepat</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th></th>
+                  <th class="th--past">Was / Were</th>
+                  <th class="th--going">Be Going To</th>
+                  <th class="th--will">Will</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-i18n="cmp.time">Waktu</th>
+                  <td data-i18n="cmp.past">Sudah lewat</td>
+                  <td data-i18n="cmp.fut">Akan datang</td>
+                  <td data-i18n="cmp.fut">Akan datang</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmp.when">Kapan diputuskan?</th>
+                  <td>-</td>
+                  <td data-i18n="cmp.before">Sebelum berbicara</td>
+                  <td data-i18n="cmp.while">Saat berbicara</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmp.pred">Prediksi</th>
+                  <td>-</td>
+                  <td data-i18n="cmp.evidence">Ada bukti nyata</td>
+                  <td data-i18n="cmp.opinion">Opini / dugaan</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmp.signal">Kata penanda</th>
+                  <td>yesterday, last, ago</td>
+                  <td>Look! Be careful! already</td>
+                  <td>I think, maybe, promise</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmp.after">Setelahnya</th>
+                  <td data-i18n="cmp.adj">kata sifat / benda / tempat</td>
+                  <td>going to + V1</td>
+                  <td>will + V1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div>
+            <h3 data-i18n="callout.h3">Siap masuk labirin?</h3>
+            <p data-i18n="callout.p">
+              Poin dan koin yang kamu kumpulkan bisa dibelikan karakter baru.
+            </p>
+          </div>
+          <button
+            class="btn btn--primary btn--lg"
+            data-view="levels"
+            data-i18n="callout.btn"
+          >
+            Pilih Level
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ GAME ============ -->
+      <section id="view-play" class="view" hidden>
+        <div class="play-head">
+          <div class="play-title">
+            <span id="play-tier" class="badge"></span>
+            <span id="play-world" class="world-chip"></span>
+            <h1 id="play-name">Level</h1>
+          </div>
+          <button
+            id="btn-leave"
+            class="btn btn--ghost btn--sm"
+            type="button"
+            data-i18n="play.leave"
+          >
+            Keluar level
+          </button>
+        </div>
+
+        <div class="hud">
+          <div class="hud__item">
+            <span data-i18n="hud.hearts">Nyawa</span
+            ><strong id="hud-hearts" class="hearts"></strong>
+          </div>
+          <div class="hud__item">
+            <span data-i18n="hud.gates">Gerbang</span
+            ><strong id="hud-gates">0/0</strong>
+          </div>
+          <div class="hud__item">
+            <span data-i18n="hud.earned">Poin level</span
+            ><strong id="hud-earned">0</strong>
+          </div>
+          <div class="hud__item">
+            <span data-i18n="hud.steps">Langkah</span
+            ><strong id="hud-steps">0</strong>
+          </div>
+          <button id="btn-heart" class="btn btn--ghost btn--sm" type="button">
+            <span data-i18n="heart.btn">+ Nyawa</span> (<span id="heart-count"
+              >0</span
+            >)
+          </button>
+        </div>
+
+        <div class="board-wrap">
+          <div id="scene" class="scene">
+            <div
+              id="scenery-back"
+              class="scenery scenery--back"
+              aria-hidden="true"
+            ></div>
+            <div
+              id="board"
+              class="board"
+              role="application"
+              data-i18n-aria="board.aria"
+              aria-label="Labirin. Gunakan tombol panah atau WASD untuk bergerak."
+            ></div>
+            <div
+              id="scenery-front"
+              class="scenery scenery--front"
+              aria-hidden="true"
+            ></div>
+          </div>
+        </div>
+
+        <div class="dpad" data-i18n-aria="dpad.aria" aria-label="Tombol arah">
+          <button
+            class="dpad__btn dpad__btn--up"
+            type="button"
+            data-dir="n"
+            data-i18n-aria="dpad.up"
+            aria-label="Atas"
+          >
+            &#9650;
+          </button>
+          <button
+            class="dpad__btn dpad__btn--left"
+            type="button"
+            data-dir="w"
+            data-i18n-aria="dpad.left"
+            aria-label="Kiri"
+          >
+            &#9664;
+          </button>
+          <button
+            class="dpad__btn dpad__btn--right"
+            type="button"
+            data-dir="e"
+            data-i18n-aria="dpad.right"
+            aria-label="Kanan"
+          >
+            &#9654;
+          </button>
+          <button
+            class="dpad__btn dpad__btn--down"
+            type="button"
+            data-dir="s"
+            data-i18n-aria="dpad.down"
+            aria-label="Bawah"
+          >
+            &#9660;
+          </button>
+        </div>
+        <p class="muted tips" data-i18n-html="play.tips">
+          Panah / WASD untuk bergerak. Di layar sentuh, geser jari pada labirin.
+          Gerbang <b>?</b> harus dibuka dengan menjawab soal.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <p data-i18n="footer">
+        Labirin GoWill 3 · Proyek Bahasa Inggris · Materi: Be Going To, Will,
+        Was &amp; Were
+      </p>
+    </footer>
+
+    <!-- ============ MODAL SOAL ============ -->
+    <div id="modal-question" class="modal" hidden>
+      <div class="modal__backdrop"></div>
+      <div
+        class="modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="q-text"
+      >
+        <div class="modal__meta">
+          <span id="q-tier" class="badge"></span>
+          <span id="q-gate" class="muted"></span>
+        </div>
+        <p id="q-instruction" class="instruction"></p>
+        <h2 id="q-text" class="question-text"></h2>
+        <div id="q-body" class="q-body"></div>
+        <p id="q-hint" class="hint-box" hidden></p>
+        <div class="modal__tools">
+          <button id="btn-hint" class="btn btn--ghost btn--sm" type="button">
+            <span data-i18n="q.hint">Petunjuk</span> (<span id="hint-count"
+              >0</span
+            >)
+          </button>
+        </div>
+
+        <div id="q-feedback" class="feedback" hidden aria-live="polite">
+          <div class="feedback__head">
+            <span id="fb-icon" class="feedback__icon" aria-hidden="true"></span>
+            <div>
+              <h3 id="fb-title"></h3>
+              <p id="fb-points" class="muted"></p>
+            </div>
+          </div>
+          <p id="fb-answer" class="feedback__answer"></p>
+          <p id="fb-explain" class="feedback__explain"></p>
+          <button id="btn-q-next" class="btn btn--primary" type="button">
+            Lanjut
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MODAL HASIL ============ -->
+    <div id="modal-result" class="modal" hidden>
+      <div class="modal__backdrop"></div>
+      <div
+        class="modal__dialog modal__dialog--result"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="res-title"
+      >
+        <div
+          id="res-stars"
+          class="stars"
+          data-i18n-aria="res.stars"
+          aria-label="Bintang yang diperoleh"
+        ></div>
+        <h2 id="res-title">Level selesai!</h2>
+        <p id="res-sub" class="lead"></p>
+        <ul id="res-list" class="res-list"></ul>
+        <p id="res-goal" class="res-goal" hidden></p>
+        <div class="result__actions">
+          <button
+            id="btn-res-next"
+            class="btn btn--primary"
+            type="button"
+            data-i18n="res.next"
+          >
+            Level berikutnya
+          </button>
+          <button
+            id="btn-res-retry"
+            class="btn btn--ghost"
+            type="button"
+            data-i18n="res.retry"
+          >
+            Ulangi
+          </button>
+          <button
+            id="btn-res-map"
+            class="btn btn--ghost"
+            type="button"
+            data-i18n="res.map"
+          >
+            Peta level
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ MODAL PANDUAN ============ -->
+    <div id="modal-guide" class="modal" hidden>
+      <div class="modal__backdrop" id="guide-backdrop"></div>
+      <div
+        class="modal__dialog modal__dialog--guide"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="guide-title"
+      >
+        <div class="guide__head">
+          <span class="pill" id="guide-title" data-i18n="guide.pill"
+            >Panduan bermain</span
+          >
+          <div id="guide-dots" class="guide__dots" aria-hidden="true"></div>
+          <button
+            id="btn-guide-close"
+            class="icon-btn"
+            type="button"
+            data-i18n-aria="guide.close"
+            aria-label="Tutup panduan"
+          >
+            &#10005;
+          </button>
+        </div>
+
+        <div class="guide__body">
+          <!-- 1. Tujuan -->
+          <article class="guide__slide">
+            <div class="guide__art guide__art--maze" aria-hidden="true">
+              <svg
+                viewBox="0 0 240 130"
+                width="100%"
+                height="100%"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <rect
+                  x="10"
+                  y="10"
+                  width="220"
+                  height="110"
+                  rx="10"
+                  fill="none"
+                  stroke="var(--wall)"
+                  stroke-width="5"
+                />
+                <g stroke="var(--wall)" stroke-width="5" stroke-linecap="round">
+                  <line x1="65" y1="45" x2="65" y2="120" />
+                  <line x1="125" y1="10" x2="125" y2="75" />
+                  <line x1="185" y1="45" x2="185" y2="120" />
+                </g>
+                <polyline
+                  class="guide-path"
+                  points="30,30 95,30 95,95 155,95 155,30 215,30 215,98"
+                  fill="none"
+                  stroke="var(--primary)"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-dasharray="3 9"
+                />
+                <circle
+                  class="guide-avatar"
+                  cx="30"
+                  cy="30"
+                  r="11"
+                  fill="var(--primary)"
+                />
+                <circle cx="26" cy="27" r="2.2" fill="#fff" />
+                <circle cx="34" cy="27" r="2.2" fill="#fff" />
+                <rect
+                  x="85"
+                  y="55"
+                  width="20"
+                  height="20"
+                  rx="6"
+                  fill="var(--gold)"
+                />
+                <text
+                  x="95"
+                  y="70"
+                  text-anchor="middle"
+                  font-size="14"
+                  font-weight="800"
+                  fill="#1b1e3b"
+                >
+                  ?
+                </text>
+                <circle cx="155" cy="60" r="6" fill="var(--gold)" />
+                <line
+                  x1="208"
+                  y1="86"
+                  x2="208"
+                  y2="112"
+                  stroke="var(--text)"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <polygon
+                  class="guide-flag"
+                  points="208,86 226,92 208,99"
+                  fill="var(--bad)"
+                />
+              </svg>
+            </div>
+            <h2 data-i18n="guide.s1.t">Capai bendera!</h2>
+            <p data-i18n="guide.s1.d">
+              Kamu mulai dari pojok kiri atas. Cari jalan melewati labirin
+              sampai ke bendera di pojok kanan bawah. Di tingkat yang lebih
+              tinggi labirin berkabut, jadi hanya area di dekatmu yang terlihat.
+            </p>
+          </article>
+
+          <!-- 2. Bergerak -->
+          <article class="guide__slide" hidden>
+            <div class="guide__art" aria-hidden="true">
+              <div class="keys">
+                <div class="keypad">
+                  <span class="key key--up">&#8593;</span>
+                  <span class="key key--left">&#8592;</span>
+                  <span class="key key--down">&#8595;</span>
+                  <span class="key key--right">&#8594;</span>
+                </div>
+                <span class="keys__or">+</span>
+                <div class="keypad keypad--wasd">
+                  <span class="key key--up">W</span>
+                  <span class="key key--left">A</span>
+                  <span class="key key--down">S</span>
+                  <span class="key key--right">D</span>
+                </div>
+                <span class="swipe"
+                  ><span class="swipe__hand">&#9758;</span
+                  ><span data-i18n="guide.s2.swipe">Geser jari</span></span
+                >
+              </div>
+            </div>
+            <h2 data-i18n="guide.s2.t">Gerakkan karakter</h2>
+            <p data-i18n="guide.s2.d">
+              Pakai tombol panah atau W A S D. Di HP, pakai tombol arah di layar
+              atau geser jari. Dinding tidak bisa ditembus, jadi cari jalan yang
+              terbuka.
+            </p>
+          </article>
+
+          <!-- 3. Gerbang soal -->
+          <article class="guide__slide" hidden>
+            <div class="guide__art" aria-hidden="true">
+              <div class="gate-demo">
+                <span class="gate-demo__gate">?</span>
+                <div class="gate-demo__chips">
+                  <span class="gchip gchip--a" data-i18n="guide.q.choice"
+                    >Pilihan ganda</span
+                  >
+                  <span class="gchip gchip--b" data-i18n="guide.q.tf"
+                    >Benar / Salah</span
+                  >
+                  <span class="gchip gchip--c" data-i18n="guide.q.fill"
+                    >Isian</span
+                  >
+                  <span class="gchip gchip--d" data-i18n="guide.q.find"
+                    >Cari kata salah</span
+                  >
+                  <span class="gchip gchip--e" data-i18n="guide.q.order"
+                    >Susun kata</span
+                  >
+                </div>
+              </div>
+            </div>
+            <h2 data-i18n="guide.s3.t">Buka gerbang ?</h2>
+            <p data-i18n="guide.s3.d">
+              Gerbang ? menutup jalan. Jawab soal tata bahasa dengan benar untuk
+              membukanya. Ada lima jenis soal, dan ada tombol Petunjuk kalau
+              kamu bingung.
+            </p>
+          </article>
+
+          <!-- 4. Nyawa dan bintang -->
+          <article class="guide__slide" hidden>
+            <div class="guide__art" aria-hidden="true">
+              <div class="rate">
+                <div class="rate__hearts">
+                  <span>&#9829;</span><span>&#9829;</span><span>&#9829;</span
+                  ><em>&minus;1</em>
+                </div>
+                <div class="rate__row">
+                  <span class="rate__stars"><b>&#9733;&#9733;&#9733;</b></span
+                  ><span data-i18n="guide.s4.m0">0 salah</span>
+                </div>
+                <div class="rate__row">
+                  <span class="rate__stars"><b>&#9733;&#9733;</b>&#9733;</span
+                  ><span data-i18n="guide.s4.m12">1&ndash;2 salah</span>
+                </div>
+                <div class="rate__row">
+                  <span class="rate__stars"><b>&#9733;</b>&#9733;&#9733;</span
+                  ><span data-i18n="guide.s4.m3">3 salah atau lebih</span>
+                </div>
+              </div>
+            </div>
+            <h2 data-i18n="guide.s4.t">Nyawa dan bintang</h2>
+            <p data-i18n="guide.s4.d">
+              Jawaban salah mengurangi 1 nyawa dan kamu boleh mencoba lagi.
+              Kalau nyawa habis, level gagal. Makin sedikit salah, makin banyak
+              bintang.
+            </p>
+          </article>
+
+          <!-- 5. Poin, koin, toko -->
+          <article class="guide__slide" hidden>
+            <div class="guide__art" aria-hidden="true">
+              <div class="loot">
+                <span class="loot__item"
+                  ><i class="loot__ico loot__ico--coin">&#9830;</i
+                  ><small data-i18n="guide.s5.coin">Koin</small></span
+                >
+                <span class="loot__item"
+                  ><i class="loot__ico loot__ico--gate">?</i
+                  ><small data-i18n="guide.s5.gate">Gerbang benar</small></span
+                >
+                <span class="loot__arrow">&#10140;</span>
+                <span class="loot__item"
+                  ><i class="loot__ico loot__ico--shop">&#9830;</i
+                  ><small data-i18n="guide.s5.shop">Toko</small></span
+                >
+                <span class="loot__list">
+                  <small data-i18n="guide.s5.char">Karakter baru</small>
+                  <small data-i18n="guide.s5.hint">Petunjuk</small>
+                  <small data-i18n="guide.s5.heart">Nyawa tambahan</small>
+                </span>
+              </div>
+            </div>
+            <h2 data-i18n="guide.s5.t">Poin, koin, dan toko</h2>
+            <p data-i18n="guide.s5.d">
+              Setiap gerbang yang benar dan setiap koin memberi poin. Tukar poin
+              di Toko dengan karakter baru, Petunjuk, atau Nyawa tambahan.
+            </p>
+          </article>
+
+          <!-- 6. Target tingkat -->
+          <article class="guide__slide" hidden>
+            <div class="guide__art" aria-hidden="true">
+              <div class="chain">
+                <span class="badge badge--low" data-i18n="tier.low.label"
+                  >Rendah</span
+                >
+                <span class="chain__goal"
+                  ><b><span data-goal="mid">9</span>&#9733;</b></span
+                >
+                <span class="badge badge--mid" data-i18n="tier.mid.label"
+                  >Menengah</span
+                >
+                <span class="chain__goal"
+                  ><b><span data-goal="high">10</span>&#9733;</b></span
+                >
+                <span class="badge badge--high" data-i18n="tier.high.label"
+                  >Tinggi</span
+                >
+                <span class="chain__goal"
+                  ><b><span data-goal="expert">11</span>&#9733;</b></span
+                >
+                <span class="badge badge--expert" data-i18n="tier.expert.label"
+                  >Ahli</span
+                >
+              </div>
+            </div>
+            <h2 data-i18n="guide.s6.t">Target membuka tingkat baru</h2>
+            <p data-i18n="guide.s6.d">
+              Menamatkan level saja belum cukup. Kumpulkan cukup bintang di satu
+              tingkat untuk membuka tingkat berikutnya. Kurang bintang? Ulangi
+              level lama untuk mendapat bintang lebih banyak.
+            </p>
+          </article>
+        </div>
+
+        <div class="guide__foot">
+          <button
+            id="btn-guide-prev"
+            class="btn btn--ghost"
+            type="button"
+            data-i18n="guide.prev"
+          >
+            Kembali
+          </button>
+          <span id="guide-count" class="guide__count"></span>
+          <button id="btn-guide-next" class="btn btn--primary" type="button">
+            Lanjut
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
